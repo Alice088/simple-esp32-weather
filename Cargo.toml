@@ -28,6 +28,7 @@ bme280 = "0.5.1"
 embedded-graphics = "0.8.2"
 ssd1306 = "0.10.0"
 embedded-hal-bus = "0.3.0"
+u8g2-fonts = "0.8.0"
 
 
 # For fine tuning these settings, please refer to https://doc.rust-lang.org/cargo/reference/profiles.html

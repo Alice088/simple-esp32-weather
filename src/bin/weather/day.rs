@@ -1,16 +1,14 @@
+use esp_hal::time::Duration;
 use heapless::String;
 
-
 pub struct WeatherDuration {
-    start_timestamp: u64,
-    end_timestamp: u64
+    pub start: u16, // минуты от полуночи
+    pub end: u16,
 }
 
-pub struct  WeatherDetail {
-    pub ru: String<24>,
-    pub duration: Option<WeatherDuration>
+pub struct WeatherDetail {
+    pub duration: Option<WeatherDuration>,
 }
-
 
 pub enum Weather {
     Rain(WeatherDetail),

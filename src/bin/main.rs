@@ -21,7 +21,7 @@ use esp_hal::time::{Duration, Instant, Rate};
 use esp_println as _;
 
 use crate::drawing::drawer::Drawer;
-use crate::weather::day::{Day, Weather, WeatherDetail, new_24bit_str};
+use crate::weather::day::{Day, Weather, WeatherDetail, WeatherDuration, new_24bit_str};
 use ssd1306::{Ssd1306, prelude::*};
 
 mod drawing;
@@ -78,29 +78,29 @@ fn main() -> ! {
     let days: [Day; 3] = [
         Day {
             label: new_24bit_str("СГД"),
-            weather: Weather::Sunny(WeatherDetail {
-                ru: new_24bit_str("СЛН"),
-                duration: None,
-            }),
+            weather: Weather::Sunny(WeatherDetail { duration: None }),
         },
         Day {
             label: new_24bit_str("ЗВТ"),
-            weather: Weather::Sunny(WeatherDetail {
-                ru: new_24bit_str("СЛН"),
-                duration: None,
+            weather: Weather::Rain(WeatherDetail {
+                duration: Some(WeatherDuration {
+                    start: 10 * 60,
+                    end: 12 * 60,
+                }),
             }),
         },
         Day {
             label: new_24bit_str("ПЗВТ"),
-            weather: Weather::Sunny(WeatherDetail {
-                ru: new_24bit_str("ДЖД"),
-                duration: None,
+            weather: Weather::Snow(WeatherDetail {
+                duration: Some(WeatherDuration {
+                    start: 0,
+                    end: 23 * 60,
+                }),
             }),
         },
     ];
 
     loop {
-        info!("loop");
         display.clear(BinaryColor::Off).unwrap();
 
         let data = bme280
@@ -110,7 +110,7 @@ fn main() -> ! {
         drawer.draw_weather(&mut display, data.temperature, &days);
 
         display.flush().unwrap();
-        
+
         let delay_start = Instant::now();
         while delay_start.elapsed() < Duration::from_millis(1000) {}
     }
