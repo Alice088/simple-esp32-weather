@@ -1,0 +1,5 @@
+{
+  "rust-analyzer.cargo.allTargets": false,
+  "rust-analyzer.cargo.target": "xtensa-esp32-none-elf",
+  "rust-analyzer.server.path": "C:/Users/zona3/.rustup/toolchains/nightly-2026-05-04-x86_64-pc-windows-msvc/bin/rust-analyzer.exe"
+}
