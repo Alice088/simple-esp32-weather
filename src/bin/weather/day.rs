@@ -1,4 +1,3 @@
-use esp_hal::time::Duration;
 use heapless::String;
 
 pub struct WeatherDuration {

@@ -101,6 +101,7 @@ fn main() -> ! {
     ];
 
     loop {
+        info!("hello1");
         display.clear(BinaryColor::Off).unwrap();
 
         let data = bme280
